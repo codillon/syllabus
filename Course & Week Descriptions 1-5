@@ -1,0 +1,277 @@
+CS 10N: From Physics to Programs
+ 
+Course Logistics
+ 
+Meeting Times:
+Monday: 1:30–2:20
+Wednesday: 1:30–2:20
+Friday: 1:30–2:50 (extended build / lab day)
+ 
+Course Rhythm
+Mon/Wed: conceptual framing + core demo + partial implementation
+Fri: longer build session + checkpoint deliverable
+ 
+Course Thesis
+From physics to programs: making the world computable through abstraction layers.
+We will treat computation not as something that lives inside an IDE, but as a chain of abstractions that turns physics into data and back again.
+ 
+Course Goals
+This class bridges the digital and physical worlds by seeing the layers outside the IDE. We do this by working with the physical world and investigating the mathematical and computational foundations that make this possible.
+106A teaches you to speak a programming language fluently. This class teaches you what you're actually talking to.
+Students succeed by doing two things: building real layered systems & explaining their systems in terms of abstractions
+ 
+ 
+Course Frameworks & Axioms:
+ 
+Computer Science defines what can be computed, and how efficiently
+Electrical Engineering is concerned with how information and computation exist physically (voltage, time, waves), and how physical constraints (noise, bandwidth, energy) shape what computation can do
+ 
+ 
+The course is framed by two Paradigms of Abstraction:
+Physics pipeline: Physics → Measurement → Representation → Computation → Output/Actuation
+Compute stack: Hardware → ISA → Compiler → Runtime → Program
+ 
+
+
+ 
+
+
+Week 1: Code Touches Reality
+Weekly theme: The computer is not magic. Code is physical because abstractions are real.
+Weekly deliverable: Control a physical light via terminal + draw pixels in WebAssembly
+ 
+Class 1 (Mon): Lightbulb from terminal
+Theme: Actuation: computation produces physical change
+Motivation: We start with the simplest possible miracle: you type a command, something in the world changes. This immediately positions EE as the bridge between software and physics.
+Demo: WiZ bulbs controlled over UDP port 38899
+Purpose: Compress the course thesis into one demo: students see that every layer is load-bearing.
+Explanation:
+Abstraction interaction: Terminal command → OS/network stack → UDP packet → bulb firmware → LED driver → photons
+Concepts introduced:
+·   	Abstraction layers as a real causal chain
+·   	Digital signals as physical: voltage thresholds represent 0/1
+·   	Boolean control as simplest interface to the world
+Takeaway: Introduce the goal of the Ladder: we want to sit in between steps and zoom in and out.
+Homework: Write the Morse Code for a knock knock joke using the bulb
+ 
+Class 2 (Wed): Course framework + theory of abstraction
+Theme: Layers are why systems are buildable: two paradigms of abstraction
+Motivation: Now that students believe code is physical, we formalize the language and worldview that explains why it worked and what we'll build all quarter.
+Demo: Student "knock knock joke" told in Morse code using WiZ bulbs (live show-and-tell). Both sides of the knock knock joke make the bulb light up with a different color.
+Purpose: Turn Monday's miracle into a framework. Students leave with a mental model they will reuse every week: abstraction layers + physics-to-program pipeline. The colors encoding speakers show how we manipulate output to communicate new ideas.
+Explanation:
+Abstraction interaction: Map Monday's demo onto both paradigms:
+Compute stack: program/terminal → OS/network → UDP → firmware
+Physics pipeline: computation → actuation (photons)
+Concepts introduced:
+Abstraction = hiding detail to enable composition (interfaces/contracts between layers)
+·   EE vs CS framing:
+o   CS asks what can be computed and how efficiently
+o   EE asks how information exists physically (time, voltage, waves, noise, constraints)
+Takeaway: This course is about repeatedly building and traversing abstraction ladders. We will learn to move between "high-level meaning" and "low-level physical cause."
+ 
+Class 3 (Fri): WebAssembly intro: pixels as actuation
+Theme: The screen is hardware too. Pixels are controlled light.
+Motivation: A lightbulb is one output channel. A screen is millions. In both cases, computation becomes physical action. LED = 1-bit output, screen = 2M+ controllable "LEDs."
+Lab: Write one pixel from wasm, draw a line
+Purpose: Make "representation" concrete: pixels are numbers in memory, and memory is physical state. Introduce wasm as the tool we'll use all quarter.
+Explanation:
+Abstraction interaction: Program → wasm → memory buffer → pixel values → display system → photons
+Situating WebAssembly in our paradigm: wasm sits between "compiler" and "runtime" in the compute stack
+Concepts introduced:
+WebAssembly as compiled code
+Memory buffer mental model (array of bytes)
+Coordinate systems / discrete grids
+Takeaway: Graphics are physical systems. Representation is the bridge between intent and physical output.
+
+
+ 
+Week 2: Representation & Synthesis
+Weekly theme: Continuous objects require approximation, and those approximations can be animated, sampled, and turned into controllable output.
+Weekly deliverable: Circle renderer + animated sine wave + tone synthesizer
+ 
+Class 4 (Mon): Minsky’s Circle Algorithm - representing infinity with squares
+Theme: The fundamental mismatch: discrete grids can't store continuous curves.
+Motivation: The circle is the first time students feel the gap between continuous mathematical objects and discrete representational systems. This is where "making the world computable" requires deliberate approximation.
+Activity: Collective discussion - draw circles on graph paper as a class, surface different strategies:
+Which pixels "count" as part of the circle?
+How do you decide? Distance threshold? Midpoint test?
+What are the tradeoffs? (accuracy vs. speed, symmetry, gaps)
+ 
+Then introduce Minsky’s algorithm: show the decision rule
+Purpose: Build confidence with algorithmic approximation. Establish that representation determines what is easy or hard.
+Explanation:
+Abstraction interaction: Ideal circle → representable approximation → algorithm/decision rule (which pixels to set?)
+Concepts introduced:
+Approximation under constraints
+Algorithm design involves tradeoffs
+We're not storing a circle, we're storing a procedure that approximates one
+Takeaway: Representation forces choice. Different algorithms give different quality/cost tradeoffs. A circle doesn't "fit" the grid, so we must choose how to approximate.
+Homework: Finish circle implementation, identify two likely bugs (symmetry, stepping)
+ 
+Class 5 (Wed): From circle to sine - why the circle matters
+Theme: The same circle becomes a wave when viewed through time.
+Motivation: You can now draw a circle in space. What if a point moves around it? This unlocks sine and cosine as the natural coordinates of circular motion.
+Demo: Animate a point traveling around the circle, plot its x(t) and y(t) coordinates in real-time
+Purpose: Build sin/cos from something students already understand (the circle), and show that sinusoids are not abstract formulas—they are coordinate projections of physical motion.
+Explanation:
+Abstraction interaction: Circle (spatial object) → point moving in time → coordinate projection → waveform
+Progression within the class:
+Review: point at angle θ has coordinates (cos θ, sin θ)
+Replace θ with ωt (angle becomes time-varying)
+x(t) = cos(ωt), y(t) = sin(ωt)
+Visual: rotating point on left, x(t) and y(t) traces on right
+Concepts introduced:
+Parametric circle: rotation as a function of time
+Frequency as "how fast you go around the circle" (ω)
+Phase as "starting angle"
+Phasor intuition: rotating vector whose shadow is a wave
+Features of the wave: amplitude (radius), frequency (rotation speed), phase (starting position)
+Takeaway: Sine and cosine aren't arbitrary functions—they're the natural output of rotation. They are the atoms of oscillation.
+Bridge to Friday: "We've been drawing pixels. Now we'll draw sound."
+ 
+Class 6 (Fri): Sine for output - synthesis
+Theme: What can we do with sine beyond the dimensions of a coordinate plane? Make sound.
+Motivation: Audio samples are pixels for your ears. The same mathematical object (sine wave) becomes controllable physical output.
+Lab: Generate a pure tone by writing sin(2πft) values into an audio buffer, play it back
+Purpose: Establish the output pathway for signals. Sampling works both ways—output (DAC) and input (ADC, next week).
+Explanation:
+Abstraction interaction: Computation → sine values → sample buffer → DAC → speaker membrane → pressure wave
+Lab progression:
+Audio context setup, buffer structure
+Write sin(2πft) into buffer where f = frequency (Hz), t = sample times
+Add controllable parameters:
+Frequency slider (220 Hz → 880 Hz) - hear pitch change\nAmplitude slider (0.0 → 1.0) - hear volume change
+Two-tone chord: sum two sinusoids, hear interference
+
+
+Concepts introduced:
+Sampling rate (44.1 kHz) determines time resolution
+Sample buffer is just an array of numbers
+DAC converts numbers → voltage → motion
+Superposition: adding waveforms
+Deliverable: Interactive tone synthesizer with frequency/amplitude control
+Takeaway: Sine for output - computation produces oscillation, which becomes physical sound. Next week: reverse the arrow.
+
+
+ 
+Week 3: Sampling & Analysis
+Weekly theme: Measurement converts physics into data, but sampling creates constraints and failure modes.
+Weekly deliverable: Real-time oscilloscope + aliasing sandbox + spectrum analyzer (black-box)
+ 
+Class 7 (Mon): Sine for input - measurement
+Theme: The same sine that we used for output is now our reference for input.
+Motivation: Mirror to last Friday: we wrote numbers that became sound. Today sound becomes numbers.
+Demo: Access browser microphone, display real-time waveform
+Purpose: Establish the input pathway for signals. Show that ADC is the inverse of DAC.
+Explanation:
+Abstraction interaction: Pressure wave → microphone membrane → voltage → ADC → sample buffer → computation
+Lab progression:
+Access browser mic, display waveform in real-time
+Identify what we're looking at: samples are discrete measurements at fixed intervals
+Sampling rate (44.1 kHz) means "44,100 measurements per second"
+First crude analysis: peak detection (amplitude), zero crossings (frequency estimate)
+Concepts introduced:
+ADC as inverse of DAC
+Continuous → discrete is measurement, not storage
+Time axis as index × (1/fs)
+Limitation: simple peak/crossing analysis doesn't tell us which frequencies are present
+Deliverable: Real-time oscilloscope showing live microphone input
+Takeaway: Sine for input - physical oscillation becomes data we can compute on. But discrete sampling creates new problems.
+ 
+Class 8 (Wed): Sampling rate - the Nyquist boundary
+Theme: Sampling too slowly creates ambiguity. There's a hard physical limit on what discretization can capture.
+Motivation: Students see that insufficient sampling creates false structure.
+Demo: Play frequency sweep with fixed sampling rate; show predicted alias frequency vs observed tone
+Purpose: Formalize the condition for trustworthy sampling. Make the Nyquist-Shannon theorem intuitive.
+Explanation:
+Abstraction interaction: Under-sampling → ambiguous discrete data → incorrect reconstruction/inference
+Demo sequence:
+Play 1000 Hz tone, sample at 1600 Hz → looks like 600 Hz (fs - f)
+Play both tones - students hear the lie
+Visual analogy: wagon wheel effect in video
+Concepts introduced:
+Aliasing: frequencies above fs/2 masquerade as lower frequencies
+Nyquist-Shannon theorem: fs > 2f_max or ambiguity emerges
+Intuitive explanation: need at least 2 samples per cycle to distinguish rising from falling
+Band-limited assumption: to make the physical world computable, you must know maximum frequency in advance
+Deliverable: Interactive aliasing sandbox with sliders for signal frequency (f) and sampling rate (fs), showing continuous wave + sample points + reconstructed signal, with visual and audio feedback
+Takeaway: Making physics computable requires assumptions about what you're measuring. Violate those assumptions → garbage output, with no warning.
+ 
+Class 9 (Fri): Preview of correlation - detecting tones
+Theme: You have samples from the physical world. Now what? First question: "What frequencies are present?"
+Motivation: We can measure audio. We can synthesize tones. Can we detect specific tones in a signal?
+Demo: Use browser's built-in FFT (AnalyserNode) to display live spectrum from microphone. Students whistle, hum, play tones—see frequency peaks appear.
+Purpose: Motivate Week 4's correlation approach. "We're going to build our own version of this from scratch."
+Explanation:
+Abstraction interaction: Samples → frequency analysis → spectral display
+Preview of next week:
+Core idea: correlation = "how similar is my signal to this reference?"
+Quick whiteboard demo: multiply signal by sin(f), sum the result → measure of "how much f is present"
+Applications: DTMF (phone keypad), musical note detection, pitch tracking
+Concepts introduced:
+Frequency domain representation
+Detection as inverse of synthesis
+Deliverable: Working spectrum analyzer using built-in FFT
+Takeaway: Detection is computation on signals. Next week we learn how computers "listen" for specific patterns by building matched filters from scratch.
+Bridge to Week 4: "We've seen what frequency detection looks like. Now we build it ourselves using correlation."
+
+
+Week 4: Detection: From Sound to Discrete Events
+Weekly theme: Physical signals become data through detection.
+Weekly deliverable: 8-bar tone detector with volume gate and debounce.
+Class 10 (Mon): Correlation: finding a tone in noise
+Theme: Detection as similarity.
+Motivation: Last week we saw frequency plots using FFT as a black box. Today we build detection from scratch. If a signal contains a particular tone, how can we tell?
+Demo: Play a noisy signal containing a 440 Hz tone. Multiply the signal by a reference sine wave at 440 Hz and sum over time. Show a large output when the tone is present and collapse when it is removed.
+Purpose: Introduce correlation (matched filtering) as the basic operation for detecting patterns in signals.
+Explanation: Audio samples are multiplied by a reference waveform and summed to produce a detection score. If the signal contains the reference frequency, the sum grows large. If not, positive and negative oscillations cancel and the result trends toward zero.
+Concepts introduced: Correlation and matched filtering, inner product as similarity, orthogonality of sinusoids, noise averaging.
+Takeaway: Computers “listen” by projecting data onto templates.
+Class 11 (Wed): Phase and quadrature: making detection reliable
+Theme: Phase should not affect amplitude.
+Motivation: Yesterday’s detector gives different outputs for the same tone depending on where the wave starts.
+Demo: Hold amplitude fixed and vary phase. Show that the detector output changes even though the sound is identical.
+Purpose: Introduce I/Q detection so amplitude becomes phase-independent.
+Explanation: Any sinusoid can be expressed as a combination of sine and cosine at the same frequency. By correlating against both references and then combining the results, we recover the true amplitude regardless of phase.
+Concepts introduced: Phase ambiguity, quadrature detection (I/Q), phasor intuition, magnitude extraction.
+Takeaway: Reliable detection requires capturing both components of oscillation.
+Class 12 (Fri): Multi-tone detection: identifying which bar was hit
+Theme: Parallel correlation.
+Motivation: A xylophone has many bars. We must detect all simultaneously.
+Lab: Implement eight I/Q matched filters in parallel, display their amplitudes, and choose the largest.
+Purpose: Build a full frequency classifier from first principles.
+Explanation: The incoming signal is fed into eight parallel correlators, producing eight amplitudes. The index of the largest value identifies which bar was struck. This directly answers the question “Which bar was hit?”
+Concepts introduced: Filter banks, frequency bins, parallel detection, computational scaling.
+Deliverable: Live 8-bar detector with visual feedback.
+Takeaway: Frequency analysis is many correlations running in parallel.
+
+
+Week 5: Event Formation: From Detection to Symbols
+Weekly theme: Time and thresholds turn continuous measurements into discrete events.
+Weekly deliverable: Stable digit stream (1–8) with gating and debounce.
+Class 13 (Mon): Volume gating: deciding what counts
+Theme: Rejecting noise before classification.
+Motivation: Not every vibration is intentional. Background noise triggers detectors.
+Demo: Show false hits without thresholding.
+Purpose: Introduce amplitude gating.
+Explanation: Samples are converted into an energy estimate and compared against a threshold to decide whether a hit should be counted.
+Concepts introduced: Signal-to-noise ratio, detection thresholds, false positives versus false negatives.
+Takeaway: Physical systems require explicit acceptance criteria.
+Class 14 (Wed): Debounce: identifying new hits
+Theme: One strike should become one event.
+Motivation: A single hit produces ringing and repeated triggers.
+Demo: Show multiple detections from one strike.
+Purpose: Introduce temporal filtering.
+Explanation: After a detection, further hits are ignored for a short window so that ringing does not produce duplicate events.
+Concepts introduced: Debounce, refractory period, time windows.
+Deliverable: One strike becomes one digit.
+Takeaway: Time is part of representation.
+Class 15 (Fri): Octal symbols: three hits become a character
+Theme: Turning events into numbers.
+Motivation: Digits must become characters.
+Lab: Map bars 1–8 to digits 0–7, collect three digits, interpret them as a base-8 number, and convert that value to ASCII.
+Purpose: Complete the sound-to-character pipeline.
+Concepts introduced: Positional number systems, symbol grouping, base-8 decoding.
+Deliverable: Play three bars and see a character appear.
+Takeaway: Meaning emerges from agreed-upon structure.
